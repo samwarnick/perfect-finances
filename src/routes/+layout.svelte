@@ -2,10 +2,38 @@
 	import 'open-props/style';
 	import 'open-props/normalize';
 	import '#lib/theme.css';
+	import { invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
+	import { onMount } from 'svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	// iOS often shows a page again without reloading it — a restored tab, the
+	// back/forward cache, or a frozen home-screen web app resuming. Whatever
+	// data the page had when it was last visible stays on screen, which can be
+	// a whole month out of date. Rerun the loads every time the page is shown.
+	onMount(() => {
+		function onPageshow(event: PageTransitionEvent) {
+			if (event.persisted) {
+				invalidateAll();
+			}
+		}
+
+		function onVisibilityChange() {
+			if (document.visibilityState === 'visible') {
+				invalidateAll();
+			}
+		}
+
+		window.addEventListener('pageshow', onPageshow);
+		document.addEventListener('visibilitychange', onVisibilityChange);
+
+		return () => {
+			window.removeEventListener('pageshow', onPageshow);
+			document.removeEventListener('visibilitychange', onVisibilityChange);
+		};
+	});
 
 	const links = [
 		{ href: '/', label: 'Home' },
