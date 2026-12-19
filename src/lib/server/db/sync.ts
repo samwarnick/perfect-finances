@@ -67,10 +67,7 @@ export function syncBudgetMonths(): void {
 }
 
 /** Copied from the nearest month, so a missing month keeps the going rate. */
-function cloneBudget(
-	db: BunSQLiteDatabase<typeof schema>,
-	month: string,
-) {
+function cloneBudget(db: BunSQLiteDatabase<typeof schema>, month: string) {
 	const before = db
 		.select()
 		.from(budgets)

@@ -6,7 +6,7 @@
 	let { month }: { month: MonthHistory } = $props();
 
 	const used = $derived(
-		Math.max(0, Math.min(100, 100 - Number(month.stats.percentRemaining)))
+		Math.max(0, Math.min(100, 100 - Number(month.stats.percentRemaining))),
 	);
 	const overspent = $derived(month.stats.currentBalance < 0);
 	// the red cap grows with the overage, measured against the whole budget
@@ -16,7 +16,7 @@
 
 		return Math.min(
 			100,
-			(Math.abs(month.stats.currentBalance) / month.budget.amount) * 100
+			(Math.abs(month.stats.currentBalance) / month.budget.amount) * 100,
 		);
 	});
 	const count = $derived(month.transactions.length);
@@ -74,7 +74,8 @@
 			aria-controls={panelId}
 			onclick={() => (open = !open)}
 		>
-			{count} {count === 1 ? 'transaction' : 'transactions'}
+			{count}
+			{count === 1 ? 'transaction' : 'transactions'}
 		</button>
 
 		<div id={panelId} class="month-panel" class:open inert={!open}>

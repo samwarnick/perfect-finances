@@ -11,7 +11,7 @@
 		label,
 		prefix = '',
 		type = 'text',
-		empty = ''
+		empty = '',
 	}: {
 		id: number;
 		name: string;
@@ -78,7 +78,8 @@
 		}}
 	>
 		<input type="hidden" name="id" value={id} />
-		{#if prefix}<span class="edit-prefix" aria-hidden="true">{prefix}</span>{/if}
+		{#if prefix}<span class="edit-prefix" aria-hidden="true">{prefix}</span
+			>{/if}
 		<input
 			bind:this={input}
 			{name}

@@ -3,10 +3,8 @@
 	import { formatAmount } from '#lib/format.js';
 	import type { Stats } from '#lib/types.js';
 
-	let {
-		stats,
-		label = 'Remaining'
-	}: { stats: Stats; label?: string } = $props();
+	let { stats, label = 'Remaining' }: { stats: Stats; label?: string } =
+		$props();
 
 	const percent = $derived(Number(stats.percentRemaining));
 	const budget = $derived(stats.currentBalance + stats.spentSoFar);

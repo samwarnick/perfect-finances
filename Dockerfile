@@ -1,4 +1,4 @@
-FROM oven/bun:1.4-alpine AS build
+FROM oven/bun:1.5-alpine AS build
 WORKDIR /app
 
 ARG ORIGIN
@@ -10,7 +10,7 @@ RUN bun install --frozen-lockfile
 COPY . .
 RUN bun run build
 
-FROM oven/bun:1.4-alpine
+FROM oven/bun:1.5-alpine
 WORKDIR /app
 
 COPY package.json bun.lock ./

@@ -6,7 +6,7 @@
 
 	let {
 		transactions,
-		deletable = false
+		deletable = false,
 	}: { transactions: Transaction[]; deletable?: boolean } = $props();
 
 	function formatDate(createdAt: string) {
@@ -15,7 +15,7 @@
 			month: 'short',
 			day: 'numeric',
 			hour: 'numeric',
-			minute: '2-digit'
+			minute: '2-digit',
 		});
 	}
 </script>
@@ -50,7 +50,12 @@
 			</div>
 
 			{#if deletable}
-				<form class="remove" method="POST" action="?/deleteTransaction" use:enhance>
+				<form
+					class="remove"
+					method="POST"
+					action="?/deleteTransaction"
+					use:enhance
+				>
 					<input type="hidden" name="id" value={transaction.id} />
 					<button class="kill" type="submit" aria-label="Delete transaction">
 						<svg viewBox="0 0 24 24" aria-hidden="true">

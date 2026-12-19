@@ -38,7 +38,7 @@
 	const links = [
 		{ href: '/', label: 'Home' },
 		{ href: '/history', label: 'History' },
-		{ href: '/manage', label: 'Manage' }
+		{ href: '/manage', label: 'Manage' },
 	];
 </script>
 

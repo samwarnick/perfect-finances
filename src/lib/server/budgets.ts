@@ -58,10 +58,7 @@ export async function updateBudgetForMonth(
 	values: { amount: number; dailyTarget: number },
 ): Promise<void> {
 	await ensureBudgetForMonth(month);
-	await getDb()
-		.update(budgets)
-		.set(values)
-		.where(eq(budgets.month, month));
+	await getDb().update(budgets).set(values).where(eq(budgets.month, month));
 }
 
 /** Every month except the current one, newest first. */

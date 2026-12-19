@@ -9,3 +9,4 @@ node_modules
 /db
 /src/db/seed.ts
 .idea
+*.tsbuildinfo

@@ -45,7 +45,9 @@
 
 		--danger: oklch(0.7878 0.109 4.54); /* red-2 */
 		--danger-bg: oklch(0.32 0.08 20);
-		--success-bg: oklch(0.32 0.08 145.41); /* green-9, darkened to match --danger-bg */
+		--success-bg: oklch(
+			0.32 0.08 145.41
+		); /* green-9, darkened to match --danger-bg */
 
 		--tone-ink: oklch(0.2511 0.006 258.36);
 		--tone-chip: oklch(0.985 0.002 286);
@@ -679,7 +681,6 @@ button:active {
 	overflow: hidden;
 }
 
-
 .month-card .empty {
 	margin-top: 1rem;
 }
@@ -980,7 +981,6 @@ button:focus-visible {
 	.chart-target {
 		text-align: left;
 	}
-
 }
 
 @media (max-width: 760px) {

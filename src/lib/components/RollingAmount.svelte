@@ -9,7 +9,10 @@
 	{#each characters as char, index (index)}
 		{#if char >= '0' && char <= '9'}
 			<span class="digit">
-				<span class="strip" style="transform: translateY(-{Number(char) * 10}%)">
+				<span
+					class="strip"
+					style="transform: translateY(-{Number(char) * 10}%)"
+				>
 					{#each '0123456789' as digit}
 						<span>{digit}</span>
 					{/each}

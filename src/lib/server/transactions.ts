@@ -1,11 +1,7 @@
 import { and, desc, gte, lte } from 'drizzle-orm';
 import { getDb } from './db/db';
 import { transactions } from './db/schema';
-import {
-	daysAgoTimestamp,
-	monthRange,
-	nowTimestamp,
-} from './months';
+import { daysAgoTimestamp, monthRange, nowTimestamp } from './months';
 
 export async function getTransactionsForMonth(month: string) {
 	const { start, end } = monthRange(month);
@@ -22,10 +18,7 @@ export async function getTransactionsBetween(start: string, end: string) {
 		.select()
 		.from(transactions)
 		.where(
-			and(
-				gte(transactions.createdAt, start),
-				lte(transactions.createdAt, end),
-			),
+			and(gte(transactions.createdAt, start), lte(transactions.createdAt, end)),
 		)
 		.orderBy(desc(transactions.createdAt));
 }

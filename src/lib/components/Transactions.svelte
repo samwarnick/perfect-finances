@@ -6,7 +6,7 @@
 		transactions,
 		title = 'Recent spending',
 		deletable = true,
-		empty = 'Nothing here yet.'
+		empty = 'Nothing here yet.',
 	}: {
 		transactions: Transaction[];
 		title?: string;

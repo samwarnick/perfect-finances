@@ -1,6 +1,6 @@
 # Perfect Finances
 
-A small budget tracker built with SvelteKit 3, Drizzle, and SQLite, running on Bun.
+A small budget tracker built with SvelteKit 3, Drizzle, and SQLite, running on Bun 1.5.
 
 ## Getting started
 
@@ -14,16 +14,19 @@ Open http://localhost:3000.
 
 ## Scripts
 
-| Script            | Description                                             |
-| ----------------- | ------------------------------------------------------- |
-| `bun dev`         | Start the dev server (Vite + Bun)                       |
-| `bun build`       | Build the production server into `build/`               |
-| `bun start`       | Run the built server with Bun                           |
-| `bun check`       | Type-check the project with `svelte-check`              |
-| `bun db:generate` | Generate a migration from `src/lib/server/db/schema.ts` |
-| `bun db:migrate`  | Apply pending migrations (also runs on server start)    |
-| `bun db:seed`     | Seed the local database                                 |
-| `bun db:setup`    | Generate, migrate, and seed                             |
+| Script            | Description                                                     |
+| ----------------- | --------------------------------------------------------------- |
+| `bun dev`         | Start the dev server (Vite + Bun)                               |
+| `bun build`       | Build the production server into `build/`                       |
+| `bun start`       | Run the built server with Bun                                   |
+| `bun check`       | Type-check Svelte and TypeScript (`svelte-check` + `bun check`) |
+| `bun lint`        | Lint with Bun's built-in linter                                 |
+| `bun fmt`         | Format with Bun's built-in formatter                            |
+| `bun test`        | Run the test suite with `bun test`                              |
+| `bun db:generate` | Generate a migration from `src/lib/server/db/schema.ts`         |
+| `bun db:migrate`  | Apply pending migrations (also runs on server start)            |
+| `bun db:seed`     | Seed the local database                                         |
+| `bun db:setup`    | Generate, migrate, and seed                                     |
 
 The SQLite database lives at `db/sqlite.db`. Migrations run automatically when the
 server starts via the `init` hook in `src/hooks.server.ts`.

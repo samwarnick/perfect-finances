@@ -2,17 +2,14 @@
 	import { formatAmount } from '#lib/format.js';
 	import type { MonthHistory } from '#lib/server/history.js';
 
-	let {
-		months,
-		target
-	}: { months: MonthHistory[]; target: number } = $props();
+	let { months, target }: { months: MonthHistory[]; target: number } = $props();
 
 	const PLOT_HEIGHT = 140;
 
 	// history arrives newest first; charts read left to right
 	const series = $derived([...months].reverse());
 	const peak = $derived(
-		Math.max(target, ...series.map((month) => month.stats.avgDailySpend), 1)
+		Math.max(target, ...series.map((month) => month.stats.avgDailySpend), 1),
 	);
 
 	// three gridlines up to the target; keep stepping past it when a month overspends
@@ -91,17 +88,23 @@
 
 		{#each series as month (month.month)}
 			<div class="chart-col">
-				<div class="chart-slot" style="height: {PLOT_HEIGHT}px" aria-hidden="true">
+				<div
+					class="chart-slot"
+					style="height: {PLOT_HEIGHT}px"
+					aria-hidden="true"
+				>
 					<span
 						class="chart-bar"
 						data-tone={tone(month)}
 						style="height: {Math.max(
 							4,
-							(month.stats.avgDailySpend / scale) * PLOT_HEIGHT
+							(month.stats.avgDailySpend / scale) * PLOT_HEIGHT,
 						)}px"
 					></span>
 				</div>
-				<span class="chart-value">{formatAmount(month.stats.avgDailySpend)}</span>
+				<span class="chart-value"
+					>{formatAmount(month.stats.avgDailySpend)}</span
+				>
 				<span class="chart-month">{shortMonth(month.label)}</span>
 			</div>
 		{/each}

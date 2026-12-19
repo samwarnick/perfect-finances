@@ -18,9 +18,7 @@ export async function deleteTransactionAction({ request }: RequestEvent) {
 		return fail(400, { issues: result.issues });
 	}
 
-	await getDb()
-		.delete(transactions)
-		.where(eq(transactions.id, result.data.id));
+	await getDb().delete(transactions).where(eq(transactions.id, result.data.id));
 }
 
 export async function updateAmountAction({ request }: RequestEvent) {

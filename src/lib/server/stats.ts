@@ -59,7 +59,10 @@ function computeStats(
 		return zeroStats();
 	}
 
-	const spentSoFar = transactions.reduce((total, curr) => total + curr.amount, 0);
+	const spentSoFar = transactions.reduce(
+		(total, curr) => total + curr.amount,
+		0,
+	);
 	const currentBalance = budget.amount - spentSoFar;
 	const percentRemaining =
 		budget.amount > 0
